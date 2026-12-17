@@ -1,0 +1,22 @@
+.env
+.venv/
+__pycache__/
+*.pyc# Secrets (Gmail App Password, Email IDs) - GitHub-ku poga koodadhu
+.env
+.env.*
+
+# Local email preview fallback files
+*.eml
+
+# Python cache & compiled files
+__pycache__/
+*.py[cod]
+
+# Virtual environment (future-la create pannina)
+.venv/
+venv/
+
+# Windows & VS Code local files
+.vscode/
+Thumbs.db
+desktop.ini

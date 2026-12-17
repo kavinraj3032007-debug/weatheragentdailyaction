@@ -1,0 +1,33 @@
+name: Daily Weather & News Briefing
+
+on:
+  schedule:
+    # Daily at 7:17 AM IST (odd minute reduces peak :00 delays)
+    - cron: "17 7 * * *"
+      timezone: "Asia/Kolkata"
+  # Allows manual test run anytime from GitHub Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  send-briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Run Weather & News Briefing
+        env:
+          SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECEIVER_EMAIL: ${{ secrets.RECEIVER_EMAIL }}
+        run: python -u app.py
